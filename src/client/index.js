@@ -38,8 +38,16 @@ const STORE_KEY = 'dsh.sidebar-pin.v1'
 /** Prefix the official workspace rows use in `data-row-key`. */
 const WORKSPACE_ROW_PREFIX = 'workspace:'
 
-/** Services this client half needs before it mounts. */
-export const inject = ['slots', 'sessions', 'workspaces', 'uiSession', 'uiWorkspace']
+/**
+ * Services this client half needs before it mounts.
+ *
+ * Cordis resolves a dotted service name per property: reading
+ * `uiSession.sessionStatus` requires that exact key in this list, not just
+ * `uiSession`. 0.3 enforces it while applying, so a missing entry fails the
+ * whole Client half instead of degrading one read (ui-workspace declares both
+ * keys for the same reason).
+ */
+export const inject = ['slots', 'sessions', 'workspaces', 'uiSession', 'uiSession.sessionStatus', 'uiWorkspace']
 
 /* ------------------------------------------------------------------ store -- */
 
